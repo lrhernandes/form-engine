@@ -1,0 +1,83 @@
+@import "tailwindcss";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root,
+[data-theme="light"] {
+  --background: #ffffff;
+  --foreground: #171717;
+  
+  /* Material UI Colors - Light Mode */
+  --mui-primary-light: #6f19d2;
+  --mui-secondary-light: #5fdc00;
+  --mui-bg-default-light: #ffffff;
+  --mui-bg-paper-light: #ffffff;
+  --mui-text-primary-light: #171717;
+  --mui-text-secondary-light: #666666;
+  
+  /* Valores ativos (mudam com o tema) */
+  --mui-primary: var(--mui-primary-light);
+  --mui-secondary: var(--mui-secondary-light);
+  --mui-background-default: var(--mui-bg-default-light);
+  --mui-background-paper: var(--mui-bg-paper-light);
+  --mui-text-primary: var(--mui-text-primary-light);
+  --mui-text-secondary: var(--mui-text-secondary-light);
+}
+
+[data-theme="dark"] {
+  --background: #0a0a0a;
+  --foreground: #ededed;
+  
+  /* Material UI Colors - Dark Mode */
+  --mui-primary-dark: #a07fc4;
+  --mui-secondary-dark: #83b15f;
+  --mui-bg-default-dark: #0a0a0a;
+  --mui-bg-paper-dark: #1a1a1a;
+  --mui-text-primary-dark: #ededed;
+  --mui-text-secondary-dark: #b0b0b0;
+  
+  /* Valores ativos (mudam com o tema) */
+  --mui-primary: var(--mui-primary-dark);
+  --mui-secondary: var(--mui-secondary-dark);
+  --mui-background-default: var(--mui-bg-default-dark);
+  --mui-background-paper: var(--mui-bg-paper-dark);
+  --mui-text-primary: var(--mui-text-primary-dark);
+  --mui-text-secondary: var(--mui-text-secondary-dark);
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-roboto), 'Roboto', Arial, Helvetica, sans-serif;
+  
+  /* Material UI Color Variables for Tailwind - Auto (muda com tema) */
+  --color-mui-primary: var(--mui-primary);
+  --color-mui-secondary: var(--mui-secondary);
+  --color-mui-bg-default: var(--mui-background-default);
+  --color-mui-bg-paper: var(--mui-background-paper);
+  --color-mui-text-primary: var(--mui-text-primary);
+  --color-mui-text-secondary: var(--mui-text-secondary);
+  
+  /* Material UI Color Variables - Light (forçar light) */
+  --color-mui-primary-light: var(--mui-primary-light);
+  --color-mui-secondary-light: var(--mui-secondary-light);
+  --color-mui-bg-default-light: var(--mui-bg-default-light);
+  --color-mui-bg-paper-light: var(--mui-bg-paper-light);
+  --color-mui-text-primary-light: var(--mui-text-primary-light);
+  --color-mui-text-secondary-light: var(--mui-text-secondary-light);
+  
+  /* Material UI Color Variables - Dark (forçar dark) */
+  --color-mui-primary-dark: var(--mui-primary-dark);
+  --color-mui-secondary-dark: var(--mui-secondary-dark);
+  --color-mui-bg-default-dark: var(--mui-bg-default-dark);
+  --color-mui-bg-paper-dark: var(--mui-bg-paper-dark);
+  --color-mui-text-primary-dark: var(--mui-text-primary-dark);
+  --color-mui-text-secondary-dark: var(--mui-text-secondary-dark);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-roboto), 'Roboto', Arial, Helvetica, sans-serif;
+  transition: background-color 0.3s ease, color 0.3s ease;
+}

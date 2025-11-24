@@ -1,0 +1,12 @@
+'use client'
+import { createI18nClient } from 'next-international/client'
+import { dictionariesLoaders } from './dictionaries/helper'
+
+export const {
+	useI18n,
+	useScopedI18n,
+	I18nProviderClient,
+	useChangeLocale,
+	defineLocale,
+	useCurrentLocale,
+}: ReturnType<typeof createI18nClient> = createI18nClient(dictionariesLoaders, {})
